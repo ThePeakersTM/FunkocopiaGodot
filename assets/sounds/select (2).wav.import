@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bpmp55ykeidxm"
-path="res://.godot/imported/scenelight.wav-157bf5642afdcfb3a1859075d6f79867.sample"
+uid="uid://buf5sk5dx2wgr"
+path="res://.godot/imported/select (2).wav-cc272fab1564ff9dcd47dde31c9f21cc.sample"
 
 [deps]
 
-source_file="res://assets/sounds/scenelight.wav"
-dest_files=["res://.godot/imported/scenelight.wav-157bf5642afdcfb3a1859075d6f79867.sample"]
+source_file="res://assets/sounds/select (2).wav"
+dest_files=["res://.godot/imported/select (2).wav-cc272fab1564ff9dcd47dde31c9f21cc.sample"]
 
 [params]
 

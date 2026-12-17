@@ -1,11 +1,11 @@
 extends Control
 
-@onready var fade := $Fade
-@onready var fade_label := $Fade/Label
+@onready var fade := $SubViewport/Fade
+@onready var fade_label := $SubViewport/Fade/Label
 @onready var scene_light := $Scenelight
 
-@onready var point_light := $PointLight2D
-@onready var canvas_modulate := $CanvasModulate
+@onready var point_light := $SubViewport/PointLight2D
+@onready var canvas_modulate := $SubViewport/CanvasModulate
 
 const LIFT := -24.0
 const DURATION := 0.15
@@ -84,7 +84,7 @@ func _ready() -> void:
 		)
 		scene_light.play()
 	)
-	var games := $Margin/HBoxMargin/HBoxContainer.get_children()
+	var games := $SubViewport/Margin/HBoxMargin/HBoxContainer.get_children()
 	for i in games.size():
 		var game: Button = games[i]
 		var polygon: Polygon2D = game.get_node("Polygon2D")
@@ -169,7 +169,7 @@ func _hover(game: Button, up: bool, base_z: int) -> void:
 	tween.parallel().tween_callback(func(): game.z_index = new_z).set_delay(duration * _back_out_peak(s))
 	tweens[game] = tween
 
-	for g: Control in $Margin/HBoxMargin/HBoxContainer.get_children():
+	for g: Control in $SubViewport/Margin/HBoxMargin/HBoxContainer.get_children():
 		var p: Polygon2D = g.get_node("Polygon2D")
 		_tween_alpha(p, DIM_ALPHA if (up and g != game) else (
 			DISABLED_ALPHA if g.fake_disabled else 1.0
