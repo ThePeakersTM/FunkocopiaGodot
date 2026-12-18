@@ -5,12 +5,17 @@
 [ext_resource type="FontFile" uid="uid://dnn4b8ikrsd55" path="res://resources/fonts/fnt_vcr.ttf" id="2_r4vbv"]
 [ext_resource type="Shader" uid="uid://cd2ds4qj8t67d" path="res://resources/crtshader.gdshader" id="2_ss4hf"]
 [ext_resource type="AudioStream" uid="uid://buf5sk5dx2wgr" path="res://assets/sounds/select (2).wav" id="3_am5em"]
+[ext_resource type="Texture2D" uid="uid://dywnr1cove2nc" path="res://resources/fran bow placeholder.jpg" id="3_rkl58"]
+[ext_resource type="Texture2D" uid="uid://btpcrl0q76pli" path="res://resources/endacopia placeholder.jpg" id="5_abery"]
 [ext_resource type="AudioStream" uid="uid://kw01oxld51vp" path="res://assets/sounds/select (1).wav" id="5_ss4hf"]
 [ext_resource type="Texture2D" uid="uid://bddgnkbeffy4d" path="res://assets/spotlight.png" id="5_tkh3o"]
 [ext_resource type="AudioStream" uid="uid://ds7dtords0t8c" path="res://assets/sounds/BNA_UI66.wav" id="7_03byc"]
 [ext_resource type="AudioStream" uid="uid://dywao4wcnrtxh" path="res://assets/funkocopia/sounds/room_specific/mellow_room/denied.ogg" id="7_52jx8"]
 [ext_resource type="AudioStream" uid="uid://lce70dxpy0fr" path="res://assets/sounds/BNA_UI54.wav" id="7_am5em"]
+[ext_resource type="Texture2D" uid="uid://cpypelrtys7mo" path="res://resources/omori placeholder.jpg" id="8_1fjit"]
+[ext_resource type="Texture2D" uid="uid://1fdl2i66sfi7" path="res://resources/eos placeholder.jpg" id="8_gxoy0"]
 [ext_resource type="Script" uid="uid://davleswl1g70m" path="res://resources/mouseshaderfix.gd" id="9_l7u8h"]
+[ext_resource type="VideoStream" uid="uid://dwm4q4ki1536p" path="res://assets/hypnotize.ogv" id="12_gxoy0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f6a36"]
 
@@ -33,11 +38,11 @@ viewport_path = NodePath("SubViewport")
 resource_local_to_scene = true
 shader = ExtResource("2_ss4hf")
 shader_parameter/tex = SubResource("ViewportTexture_l7u8h")
-shader_parameter/mask_type = 1
-shader_parameter/curve = 0.170000008075
-shader_parameter/color_offset = 0.11000002897500004
-shader_parameter/mask_brightness = 0.60400002869
-shader_parameter/aspect = 0.8380000160550001
+shader_parameter/mask_type = 3
+shader_parameter/curve = 0.2000000095
+shader_parameter/color_offset = -0.5
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.690000009025
 
 [node name="Control" type="Control" unique_id=1119088169]
 layout_mode = 3
@@ -59,8 +64,13 @@ size_2d_override_stretch = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -55.26
+offset_top = -42.37
+offset_right = -107.26001
+offset_bottom = -42.025024
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.05, 1.05)
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 64
 theme_override_constants/margin_right = 64
@@ -86,11 +96,12 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_f6a36")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_f6a36")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_f6a36")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_f6a36")
-text = "Fran Bow"
 script = ExtResource("2_03byc")
 
 [node name="Polygon2D" type="Polygon2D" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game1" unique_id=1975053064]
 z_index = -1
+texture_filter = 1
+texture = ExtResource("3_rkl58")
 polygon = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
 uv = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
 
@@ -115,6 +126,8 @@ script = ExtResource("2_03byc")
 
 [node name="Polygon2D" type="Polygon2D" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game2" unique_id=1323624886]
 z_index = -1
+texture_filter = 1
+texture = ExtResource("5_abery")
 polygon = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
 uv = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
 
@@ -123,31 +136,6 @@ stream = ExtResource("5_ss4hf")
 volume_db = -10.947
 
 [node name="Denied" type="AudioStreamPlayer" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game2" unique_id=828835117]
-stream = ExtResource("7_52jx8")
-
-[node name="Game3" type="Button" parent="SubViewport/Margin/HBoxMargin/HBoxContainer" unique_id=645835313]
-z_index = 2
-custom_minimum_size = Vector2(275, 0)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_f6a36")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_f6a36")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_f6a36")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_f6a36")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_f6a36")
-text = "Omori"
-script = ExtResource("2_03byc")
-
-[node name="Polygon2D" type="Polygon2D" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game3" unique_id=336210036]
-z_index = -1
-polygon = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
-uv = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
-
-[node name="Whoosh" type="AudioStreamPlayer" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game3" unique_id=1268761085]
-stream = ExtResource("3_am5em")
-volume_db = -13.684
-
-[node name="Denied" type="AudioStreamPlayer" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game3" unique_id=1620742589]
 stream = ExtResource("7_52jx8")
 
 [node name="Game4" type="Button" parent="SubViewport/Margin/HBoxMargin/HBoxContainer" unique_id=1567832775]
@@ -160,12 +148,15 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_f6a36")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_f6a36")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_f6a36")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_f6a36")
-text = "Exhibit of Sorrows"
 script = ExtResource("2_03byc")
 
 [node name="Polygon2D" type="Polygon2D" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game4" unique_id=1084019379]
-z_index = -1
-position = Vector2(-275, 0)
+z_index = 1
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-18.985, 0)
+texture = ExtResource("8_gxoy0")
+texture_offset = Vector2(136.315, 0)
 polygon = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
 uv = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
 
@@ -176,16 +167,43 @@ volume_db = -10.258
 [node name="Denied" type="AudioStreamPlayer" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game4" unique_id=1911937181]
 stream = ExtResource("7_52jx8")
 
+[node name="Game3" type="Button" parent="SubViewport/Margin/HBoxMargin/HBoxContainer" unique_id=645835313]
+z_index = 2
+custom_minimum_size = Vector2(275, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_f6a36")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_f6a36")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_f6a36")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_f6a36")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f6a36")
+script = ExtResource("2_03byc")
+
+[node name="Polygon2D" type="Polygon2D" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game3" unique_id=336210036]
+z_index = -1
+texture_filter = 1
+texture = ExtResource("8_1fjit")
+polygon = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
+uv = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
+
+[node name="Whoosh" type="AudioStreamPlayer" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game3" unique_id=1268761085]
+stream = ExtResource("3_am5em")
+volume_db = -13.684
+
+[node name="Denied" type="AudioStreamPlayer" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game3" unique_id=1620742589]
+stream = ExtResource("7_52jx8")
+
 [node name="Label" type="Label" parent="SubViewport" unique_id=646161984]
 z_index = 15
 texture_filter = 1
-offset_left = -3.9999847
-offset_top = 96.0
+offset_left = -4.0
+offset_top = 37.66
 offset_right = 1276.0
-offset_bottom = 688.0
-text = "Select a game to play:"
+offset_bottom = 629.66
+text = "Select a game to play"
 label_settings = SubResource("LabelSettings_f6a36")
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="PointLight2D" type="PointLight2D" parent="SubViewport" unique_id=1499767252]
 position = Vector2(963.99994, 540)
@@ -221,7 +239,18 @@ label_settings = SubResource("LabelSettings_5ypt3")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="BG2" type="VideoStreamPlayer" parent="SubViewport" unique_id=503960617]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+stream = ExtResource("12_gxoy0")
+autoplay = true
+loop = true
+buffering_msec = 442
+
 [node name="BG" type="ColorRect" parent="SubViewport" unique_id=1417073252]
+visible = false
+texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -245,6 +274,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
