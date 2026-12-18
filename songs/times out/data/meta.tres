@@ -4,11 +4,10 @@
 [ext_resource type="Script" uid="uid://bn0j3jpwu1e0p" path="res://addons/rubicon/scripts/data/rubicon_level_metadata.gd" id="2_ifddp"]
 [ext_resource type="Script" uid="uid://c1dyvxe4okjkv" path="res://addons/rubicon/scripts/data/rubicon_time_change.gd" id="3_c1p0w"]
 
-[sub_resource type="Resource" id="Resource_g1d77"]
+[sub_resource type="Resource" id="Resource_qxqr0"]
 script = ExtResource("3_c1p0w")
 bpm = 174.0
 
 [resource]
 script = ExtResource("2_ifddp")
-title = "Time's Out"
-time_changes = Array[ExtResource("3_c1p0w")]([SubResource("Resource_g1d77")])
+time_changes = Array[ExtResource("3_c1p0w")]([SubResource("Resource_qxqr0")])

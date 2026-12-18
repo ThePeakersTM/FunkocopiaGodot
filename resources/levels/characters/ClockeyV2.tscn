@@ -20,7 +20,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_wpxuh"]
-length = 1.9166999999999998
+length = 1.9167
 tracks/0/type = "animation"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -42,6 +42,32 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-46, -81)]
+}
+
+[sub_resource type="Animation" id="Animation_ce5o4"]
+resource_name = "dance_idle_scawy"
+length = 0.5417
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite/SpriteAnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("ClockeyV2_library/idle-alt_"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-50, -69)]
 }
 
 [sub_resource type="Animation" id="Animation_y5dna"]
@@ -144,14 +170,42 @@ tracks/1/keys = {
 "values": [Vector2(-49, -80)]
 }
 
+[sub_resource type="Animation" id="Animation_7u3op"]
+resource_name = "sing_up_scawy"
+length = 0.5
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite/SpriteAnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("ClockeyV2_library/singUP-alt_"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-42, -66)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4bpdj"]
 _data = {
 &"RESET": SubResource("Animation_ipr4q"),
 &"dance_idle": SubResource("Animation_wpxuh"),
+&"dance_idle_scawy": SubResource("Animation_ce5o4"),
 &"sing_down": SubResource("Animation_y5dna"),
 &"sing_left": SubResource("Animation_hpb40"),
 &"sing_right": SubResource("Animation_j414l"),
-&"sing_up": SubResource("Animation_ngbbb")
+&"sing_up": SubResource("Animation_ngbbb"),
+&"sing_up_scawy": SubResource("Animation_7u3op")
 }
 
 [node name="ClockeyV2" type="Node2D" unique_id=326400387 node_paths=PackedStringArray("animation_player")]
@@ -176,8 +230,7 @@ dancing_animations = Array[StringName]([&"dance_idle"])
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=722780128]
 scale = Vector2(6, 6)
 sprite_frames = ExtResource("2_ce5o4")
-animation = &"singUP"
-frame = 14
+animation = &"singUP-alt"
 
 [node name="SpriteAnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=565781651]
 libraries/ClockeyV2_library = ExtResource("3_7u3op")

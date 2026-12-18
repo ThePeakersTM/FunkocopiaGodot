@@ -136,7 +136,7 @@ func hit_note(index : int, time_when_hit : float, hit_type : RubiconLevelNoteHit
 	if settings.judgment_enabled & RubiconLevelNoteHitResult.Judgment.JUDGMENT_BAD == RubiconLevelNoteHitResult.Judgment.JUDGMENT_BAD:
 		ratings.append(RubiconLevelNoteHitResult.Judgment.JUDGMENT_BAD)
 		hit_windows.append(settings.judgment_window_bad)
-
+	
 	var rating : RubiconLevelNoteHitResult.Judgment = RubiconLevelNoteHitResult.Judgment.JUDGMENT_MISS
 	for i in hit_windows.size():
 		if absf(result.time_distance) <= hit_windows[i]:

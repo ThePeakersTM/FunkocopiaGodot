@@ -11,12 +11,14 @@
 [ext_resource type="Script" uid="uid://bk8alxtg2qxnl" path="res://addons/rubicon_extras/scripts/camera/rubicon_interpolated_camera_2d.gd" id="9_cgv7f"]
 [ext_resource type="PackedScene" uid="uid://dpm1hd06ohor1" path="res://resources/levels/characters/ClockeyV2.tscn" id="9_ry8wl"]
 [ext_resource type="Script" uid="uid://dk0ffxu4bdk3c" path="res://addons/rubicon_extras/scripts/camera/rubicon_position_setter.gd" id="10_sg0uw"]
+[ext_resource type="Script" uid="uid://bcy0fvr2gilvq" path="res://addons/rubicon_extras/scripts/camera/rubicon_camera_bumper.gd" id="12_dvtwg"]
 [ext_resource type="Script" uid="uid://dl1v7li3unik0" path="res://addons/rubicon/scripts/scene/game/modules/rubicon_health_module.gd" id="12_sg0uw"]
 [ext_resource type="Script" uid="uid://n4mhgfnlwkcl" path="res://resources/ui.gd" id="13_ry8wl"]
 [ext_resource type="PackedScene" uid="uid://c2fn4h7rdtf8" path="res://resources/levels/ui/funkin/hud_funkin.tscn" id="14_03bop"]
 [ext_resource type="Script" uid="uid://dpaagofnwlljw" path="res://addons/rubicon/scripts/scene/game/rubicon_level_note_controller.gd" id="15_dvtwg"]
 [ext_resource type="SpriteFrames" uid="uid://chlnaptusb847" path="res://assets/levels/characters/clockey/clockey_wall_icon.tres" id="16_03bop"]
 [ext_resource type="Resource" uid="uid://b248dinmb0vlb" path="res://resources/levels/ui/funkin/funkin_note_override.tres" id="17_1bpdj"]
+[ext_resource type="Resource" uid="uid://bom05giy1b6lq" path="res://songs/times out/data/times-out_dad.tres" id="17_03bop"]
 [ext_resource type="PackedScene" uid="uid://cnjbaigs5x5hs" path="res://resources/levels/ui/funkin/mania/Lane.tscn" id="18_pglew"]
 [ext_resource type="Resource" uid="uid://dpepuniy6q0yx" path="res://songs/times out/data/times-out_boyfriend.tres" id="19_qw6be"]
 [ext_resource type="Resource" uid="uid://d3gd5egsmfwfp" path="res://addons/rubicon_mania/resources/default_input_map.tres" id="20_pm0wv"]
@@ -35,6 +37,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../RubiconInterpolatedCamera2D/RubiconPositionSetter:current_point")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Opponent"]
 }
 
 [sub_resource type="Animation" id="Animation_i0rhg"]
@@ -59,8 +73,10 @@ _data = {
 &"scene": SubResource("Animation_i0rhg")
 }
 
-[node name="TimesOut" type="Node2D" unique_id=1940451862]
+[node name="TimesOut" type="Node2D" unique_id=1940451862 node_paths=PackedStringArray("opponent", "player")]
 script = ExtResource("1_a5ffi")
+opponent = NodePath("Stage/ClockeyV2")
+player = NodePath("Stage/Bf")
 metadata = ExtResource("2_i0rhg")
 metadata/_custom_type_script = "uid://c7espnyhcgtth"
 
@@ -101,18 +117,26 @@ scale = Vector2(0.5, 0.5)
 level_note_controller = NodePath("../../UILayer/UI/Opponent")
 
 [node name="PlayerCameraPoint" type="Marker2D" parent="." unique_id=1224254162]
-position = Vector2(1226, 625)
+position = Vector2(921, 745)
 rotation = 3.1415925
 scale = Vector2(1, -1)
 
 [node name="OpponentCameraPoint" type="Marker2D" parent="." unique_id=1999802550]
-position = Vector2(785, 625)
+position = Vector2(630, 651)
+
+[node name="UnovedPoints" type="Node2D" parent="." unique_id=507200082]
+
+[node name="UnovedPlayerPoint" type="Marker2D" parent="UnovedPoints" unique_id=716416861]
+position = Vector2(921, 745)
+
+[node name="UnovedOpponentPoint" type="Marker2D" parent="UnovedPoints" unique_id=1909903769]
+position = Vector2(630, 651)
 
 [node name="RubiconInterpolatedCamera2D" type="Camera2D" parent="." unique_id=163742547]
-position = Vector2(635, 651)
+position = Vector2(630, 651)
 zoom = Vector2(1.75, 1.75)
 script = ExtResource("9_cgv7f")
-position_interpolate_target = Vector2(635, 651)
+position_interpolate_target = Vector2(630, 651)
 rotation_interpolate_enabled = false
 zoom_interpolate_target = Vector2(1.75, 1.75)
 metadata/_custom_type_script = "uid://bk8alxtg2qxnl"
@@ -120,10 +144,15 @@ metadata/_custom_type_script = "uid://bk8alxtg2qxnl"
 [node name="RubiconPositionSetter" type="Node" parent="RubiconInterpolatedCamera2D" unique_id=1956427110 node_paths=PackedStringArray("point_map")]
 script = ExtResource("10_sg0uw")
 point_map = {
-&"Opponent": null,
-&"Player": null
+&"Opponent": NodePath("../../OpponentCameraPoint"),
+&"Player": NodePath("../../PlayerCameraPoint")
 }
+_current_point = &"Opponent"
 metadata/_custom_type_script = "uid://dk0ffxu4bdk3c"
+
+[node name="RubiconCameraBumper" type="Node" parent="RubiconInterpolatedCamera2D" unique_id=1706880162]
+script = ExtResource("12_dvtwg")
+metadata/_custom_type_script = "uid://bcy0fvr2gilvq"
 
 [node name="RubiconHealthModule" type="Node" parent="." unique_id=449892856 node_paths=PackedStringArray("note_controller")]
 script = ExtResource("12_sg0uw")
@@ -184,7 +213,7 @@ offset_bottom = -930.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("15_dvtwg")
-chart = ExtResource("19_qw6be")
+chart = ExtResource("17_03bop")
 note_overrides = ExtResource("17_1bpdj")
 autoplay = true
 

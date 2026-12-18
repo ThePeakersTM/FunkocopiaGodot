@@ -41,7 +41,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(0),
 "update": 0,
-"values": ["idle-alt_"]
+"values": [&"idle-alt"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -265,7 +265,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(0),
 "update": 0,
-"values": ["singUP-alt_"]
+"values": [&"singUP-alt"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
