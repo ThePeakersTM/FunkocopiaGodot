@@ -20,6 +20,7 @@ func _on_launch(game: Button, after: Callable) -> void:
 		kettei.volume_linear = 1
 		kettei.play()
 		fade.mouse_filter = MOUSE_FILTER_STOP
+		create_tween().tween_property(Muzik, "volume_linear", 0.0, 1)
 		create_tween().tween_property(fade, "modulate", Color.WHITE, 1).finished.connect(func():
 			get_tree().create_timer(0.5).timeout.connect(after)
 		)
@@ -54,6 +55,8 @@ var game_methods := [
 var available := [1]
 
 func _ready() -> void:
+	Muzik.volume_linear = 12.5
+	Muzik.play()
 	point_light.visible = false
 	fade.visible = true
 	fade_label.visible = false
