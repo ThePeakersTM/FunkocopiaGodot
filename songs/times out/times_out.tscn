@@ -66,6 +66,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [false, true]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../RubiconInterpolatedCamera2D/RubiconPositionSetter:current_point")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 33, 41.366665, 49.166668, 57.333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"Opponent", &"Opponent", &"Player", &"Opponent", &"Player"]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vc332"]
 _data = {
@@ -117,19 +129,11 @@ scale = Vector2(0.5, 0.5)
 level_note_controller = NodePath("../../UILayer/UI/Opponent")
 
 [node name="PlayerCameraPoint" type="Marker2D" parent="." unique_id=1224254162]
-position = Vector2(921, 745)
+position = Vector2(821, 645)
 rotation = 3.1415925
 scale = Vector2(1, -1)
 
 [node name="OpponentCameraPoint" type="Marker2D" parent="." unique_id=1999802550]
-position = Vector2(630, 651)
-
-[node name="UnovedPoints" type="Node2D" parent="." unique_id=507200082]
-
-[node name="UnovedPlayerPoint" type="Marker2D" parent="UnovedPoints" unique_id=716416861]
-position = Vector2(921, 745)
-
-[node name="UnovedOpponentPoint" type="Marker2D" parent="UnovedPoints" unique_id=1909903769]
 position = Vector2(630, 651)
 
 [node name="RubiconInterpolatedCamera2D" type="Camera2D" parent="." unique_id=163742547]

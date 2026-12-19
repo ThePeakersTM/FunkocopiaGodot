@@ -37,58 +37,36 @@ func _get_configuration_warnings() -> PackedStringArray:
 	
 	return warnings
 
-func _get_char_sing(char: RubiconCharacter) -> int:
-	var p := char.animation_player
-	if p.current_animation == "sing_left":
-		return 0
-	elif p.current_animation == "sing_down":
-		return 1
-	elif p.current_animation == "sing_up":
-		return 2
-	elif p.current_animation == "sing_right":
-		return 3
-	return -1
+const _SING_STRENGTH := 25.0
 
-const _sing_strength = 50
-
-func _calc_sing(idx: int) -> Vector2:
-	if idx == 0:
-		return Vector2(
-			-_sing_strength,
-			0
-		)
-	elif idx == 1:
-		return Vector2(
-			0,
-			_sing_strength
-		)
-	elif idx == 2:
-		return Vector2(
-			0,
-			-_sing_strength
-		)
-	elif idx == 3:
-		return Vector2(
-			_sing_strength,
-			0
-		)
+func _get_sing_offset(character: RubiconCharacter) -> Vector2:
+	if character == null or character.animation_player == null:
+		return Vector2.ZERO
+	
+	var anim := String(character.animation_player.current_animation)
+	if anim.begins_with("sing_left"):
+		return Vector2(-_SING_STRENGTH, 0)
+	elif anim.begins_with("sing_down"):
+		return Vector2(0, _SING_STRENGTH)
+	elif anim.begins_with("sing_up"):
+		return Vector2(0, -_SING_STRENGTH)
+	elif anim.begins_with("sing_right"):
+		return Vector2(_SING_STRENGTH, 0)
 	return Vector2.ZERO
 
 func _process(_delta: float) -> void:
-	var cam: RubiconInterpolatedCamera2D = get_node("RubiconInterpolatedCamera2D")
-	var pos_setter: RubiconPositionSetter = cam.get_node("RubiconPositionSetter")
-	var player_p: Marker2D = get_node("PlayerCameraPoint")
-	var dad_p: Marker2D = get_node("OpponentCameraPoint")
-	var mplayer_p: Marker2D = get_node("UnovedPoints/UnovedPlayerPoint")
-	var mdad_p: Marker2D = get_node("UnovedPoints/UnovedOpponentPoint")
+	var cam := get_node_or_null("RubiconInterpolatedCamera2D") as RubiconInterpolatedCamera2D
+	if cam == null:
+		return
+	var pos_setter := cam.get_node_or_null("RubiconPositionSetter") as RubiconPositionSetter
+	var player_p := get_node_or_null("PlayerCameraPoint") as Marker2D
+	var dad_p := get_node_or_null("OpponentCameraPoint") as Marker2D
+	if pos_setter == null or player_p == null or dad_p == null:
+		push_warning("Camera nodes missing")
+		return
 	
-	var is_opp_turn = pos_setter.current_point == "Opponent"
-	var is_player_turn = pos_setter.current_point == "Player"
-	
-	dad_p.global_position = mdad_p.global_position + _calc_sing(_get_char_sing(opponent))
-	player_p.global_position = mplayer_p.global_position + _calc_sing(_get_char_sing(player))
-	
-	if is_opp_turn:
-		cam.position_interpolate_target = dad_p.global_position
-	elif is_player_turn:
-		cam.position_interpolate_target = player_p.global_position
+	match pos_setter.current_point:
+		"Opponent":
+			cam.position_interpolate_target = dad_p.global_position + _get_sing_offset(opponent)
+		"Player":
+			cam.position_interpolate_target = player_p.global_position + _get_sing_offset(player)
