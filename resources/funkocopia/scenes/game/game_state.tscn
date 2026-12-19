@@ -44,6 +44,7 @@ anchor_mode = 0
 script = ExtResource("2_nv3l3")
 
 [node name="UI" type="Control" parent="Camera2D" unique_id=308874459]
+z_index = 67
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
