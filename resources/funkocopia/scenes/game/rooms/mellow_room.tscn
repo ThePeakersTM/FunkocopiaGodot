@@ -7,9 +7,13 @@
 [ext_resource type="AudioStream" uid="uid://wpdigxosaxk8" path="res://assets/funkocopia/sounds/room_specific/mellow_room/fih.ogg" id="5_ha7o1"]
 [ext_resource type="AudioStream" uid="uid://cwd4umrfreeuo" path="res://assets/funkocopia/sounds/room_specific/mellow_room/outlet.ogg" id="6_s7m6h"]
 [ext_resource type="AudioStream" uid="uid://d67r42f1iinx" path="res://assets/funkocopia/sounds/room_specific/mellow_room/dartboard.ogg" id="7_kl8kl"]
+[ext_resource type="Texture2D" uid="uid://bfgv8p01fi74w" path="res://assets/funkocopia/rooms/rooms/mellow_room/soccer_ball1.png" id="8_wlt0c"]
 [ext_resource type="Texture2D" uid="uid://c3bloe6510jav" path="res://assets/funkocopia/rooms/rooms/mellow_room/clockey/sprite001412_32_230x190.png" id="8_xowno"]
+[ext_resource type="Texture2D" uid="uid://c0q3aodt0dijp" path="res://assets/funkocopia/rooms/rooms/mellow_room/soccer_ball2.png" id="9_7aafp"]
 [ext_resource type="Texture2D" uid="uid://vajb16wefpag" path="res://assets/funkocopia/rooms/rooms/mellow_room/clockey/sprite001413_32_230x190.png" id="9_qa30l"]
 [ext_resource type="Texture2D" uid="uid://oy5nwkaqkydq" path="res://assets/funkocopia/rooms/rooms/mellow_room/clockey/sprite001414_32_230x190.png" id="10_6mpws"]
+[ext_resource type="Texture2D" uid="uid://bvse0uns1vae0" path="res://assets/funkocopia/rooms/rooms/mellow_room/soccer_ball3.png" id="10_8fkce"]
+[ext_resource type="Texture2D" uid="uid://bwad8jocajopk" path="res://assets/funkocopia/rooms/rooms/mellow_room/soccer_ball4.png" id="11_7ee40"]
 [ext_resource type="Texture2D" uid="uid://ctviqplvd0twv" path="res://assets/funkocopia/rooms/rooms/mellow_room/clockey/sprite001415_32_230x190.png" id="11_mtajc"]
 [ext_resource type="Texture2D" uid="uid://c75hkhkdwds3v" path="res://assets/funkocopia/rooms/rooms/mellow_room/clockey/sprite001416_32_230x190.png" id="12_jprlq"]
 [ext_resource type="Texture2D" uid="uid://bemf3kxfm3yl3" path="res://assets/funkocopia/rooms/rooms/mellow_room/clockey/sprite001417_32_230x190.png" id="13_tgqis"]
@@ -1102,6 +1106,26 @@ region = Rect2(212, 226, 32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oivf5"]
 size = Vector2(21, 10)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_4slea"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_wlt0c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7aafp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_8fkce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_7ee40")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.5
+}]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_f6a36"]
 animations = [{
 "frames": [{
@@ -1411,7 +1435,26 @@ visible = false
 position = Vector2(16.5, 26)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SoccerBall/Area2D" unique_id=692243869]
+visible = false
 shape = SubResource("RectangleShape2D_oivf5")
+
+[node name="Control" type="Control" parent="SoccerBall" unique_id=2125811275]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SoccerBallUI" type="AnimatedSprite2D" parent="." unique_id=1896350799]
+visible = false
+texture_filter = 1
+position = Vector2(0, 600)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_4slea")
+frame = 3
+frame_progress = 1.0
+centered = false
 
 [node name="ClockeyAppear" type="AnimatedSprite2D" parent="." unique_id=281105681]
 visible = false

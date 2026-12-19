@@ -40,6 +40,8 @@ extends Room
 @onready var clockey_stop_collision := $Collision/CollisionShape2D7
 
 @onready var soccer_ball := $SoccerBall
+@onready var soccer_ball_interaction := $SoccerBall/Control
+@onready var soccer_ball_ui := $SoccerBallUI
 
 var touching_boobs := false
 
@@ -54,6 +56,8 @@ var touching_vent_door := false
 var touching_tutorial := false
 var touching_calendar := false
 var touching_door := false
+
+var touching_soccer_ball := false
 
 var blink_timer := 25
 
@@ -118,6 +122,11 @@ func _ready() -> void:
 				)
 			)
 	)
+	
+	soccer_ball_interaction.mouse_entered.connect(func(): touching_soccer_ball = true )
+	soccer_ball_interaction.mouse_exited.connect( func(): touching_soccer_ball = false)
+
+	soccer_ball_ui.hide()
 
 var plug_connected := false
 
@@ -143,24 +152,24 @@ func _process(_delta: float) -> void:
 	
 	blink_timer += 1
 	if camera.in_ui: return
-	set_mouse_mode(
-		boobs_interaction,
-		[Cursor.MODE_INTERACT, Cursor.MODE_NORMAL],
+	set_mouse_mode(boobs_interaction,
+		[                     Cursor.MODE_INTERACT,                    Cursor.MODE_NORMAL],
 		Control.CURSOR_FORBIDDEN
 	)
-	
 	set_mouse_mode(tutorial_interaction,
-		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT                                  ])
+		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT                                       ])
 	set_mouse_mode(computer_screen_interaction,
-		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT                                  ])
+		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT                                       ])
 	set_mouse_mode(plug_interaction,
-		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT                                  ])
+		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT                                       ])
 	set_mouse_mode(clockey_interaction,
-		[Cursor.MODE_OBSERVE,                       Cursor.MODE_SPEAK               ])
+		[Cursor.MODE_OBSERVE,                       Cursor.MODE_SPEAK                    ])
 	set_mouse_mode(vent_door_interaction,
-		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT                                  ])
+		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT                                       ])
 	set_mouse_mode(calendar_interaction,
-		[Cursor.MODE_OBSERVE,                       Cursor.MODE_SPEAK               ])
+		[Cursor.MODE_OBSERVE,                       Cursor.MODE_SPEAK                    ])
+	set_mouse_mode(soccer_ball_interaction,
+		[Cursor.MODE_OBSERVE, Cursor.MODE_INTERACT, Cursor.MODE_SPEAK                    ])
 	clockey_stop_collision.disabled = not (overlay_exists("computer") and 0 in get_overlay("computer").got_doors)
 	if clockey_appear.frame == 10 and clockey_appear.animation == "appear":
 		clockey_appear.play("idle")
@@ -222,9 +231,11 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("left_click"):
 		if Cursor.current_mode == Cursor.MODE_INTERACT:
 			if touching_plug:
-				player.navigate_to(plug.global_position + Vector2(100, 260), _on_plug, "sides")
+				player.navigate_to(plug.global_position        + Vector2(100, 260), _on_plug, "sides")
 			if touching_computer_screen:
-				player.navigate_to(plug.global_position + Vector2(150, 280), _on_comp, "sides")
+				player.navigate_to(plug.global_position        + Vector2(150, 280), _on_comp, "sides")
+			if touching_soccer_ball:
+				player.navigate_to(soccer_ball.global_position + Vector2(250, 100), _on_sb,   "sides")
 		if Cursor.current_mode == Cursor.MODE_OBSERVE:
 			if touching_calendar:
 				_face_player_up()
@@ -263,6 +274,9 @@ func _on_plug() -> void:
 	player.anim_facing_direction = "RR"
 	player.can_process_data = false
 	player.play("plug", 1.0, plug_connected)
+
+func _on_sb() -> void:
+	pass
 
 func on_plug() -> void:
 	plug_connected = not plug_connected
