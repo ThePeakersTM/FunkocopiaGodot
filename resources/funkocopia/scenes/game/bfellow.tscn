@@ -14,7 +14,10 @@ anim_prefix = "Bfellow"
 anim_animation_names = Dictionary[String, String]({
 "get_up": "Tutorial",
 "jump": "LampJump",
-"plug": "ConnectPlug"
+"plug": "ConnectPlug",
+"sb_kickup": "SoccerBallKickUp",
+"sb_misklic": "SoccerBallSkillIssue",
+"sb_start": "SoccerBallStart"
 })
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." index="0" unique_id=572894081]

@@ -112,6 +112,7 @@ texture_filter = 1
 texture_normal = ExtResource("7_p4b2e")
 texture_pressed = ExtResource("8_76t6w")
 shape = SubResource("RectangleShape2D_5omsd")
+shape_visible = false
 
 [node name="ModeButton" type="Control" parent="Camera2D/UI/MobileUI/RightSide" unique_id=280868260]
 layout_mode = 1
@@ -129,3 +130,4 @@ texture_filter = 1
 texture_normal = ExtResource("7_gavi8")
 texture_pressed = ExtResource("8_qid3s")
 shape = SubResource("RectangleShape2D_5omsd")
+shape_visible = false
