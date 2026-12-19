@@ -184,7 +184,7 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_gxoy0")
 texture_offset = Vector2(136.315, 0)
 polygon = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
-uv = PackedVector2Array(48, 0, 363, 0, 299, 528, 0, 528)
+uv = PackedVector2Array(76.8, 0, 580.8, 0, 478.4, 844.8, 0, 844.8)
 
 [node name="Whoosh" type="AudioStreamPlayer" parent="SubViewport/Margin/HBoxMargin/HBoxContainer/Game3" unique_id=1068039101]
 stream = ExtResource("5_ss4hf")
