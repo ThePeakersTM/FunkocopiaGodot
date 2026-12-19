@@ -51,8 +51,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = 0
 	velocity.y = 0
 	if not navigating:
-		velocity.x += SPEED * Input.get_axis("move_left", "move_right")
-		velocity.y -= SPEED * Input.get_axis("move_down", "move_up"   )
+		velocity.x += SPEED * signf(Input.get_axis("move_left", "move_right"))
+		velocity.y -= SPEED * signf(Input.get_axis("move_down", "move_up"   ))
 		velocity_dist = sqrt((velocity.x * velocity.x) + (velocity.y * velocity.y))
 		if velocity_dist > 1:
 			velocity_dist = 1.25
