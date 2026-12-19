@@ -1187,6 +1187,7 @@ position = Vector2(862.5, 915)
 [node name="CameraPosition" type="Node2D" parent="." unique_id=1301016050]
 
 [node name="Collision" type="StaticBody2D" parent="." unique_id=592214037]
+visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision" unique_id=656697055]
 polygon = PackedVector2Array(745, 65, 1345, 65, 1920, -250, 1920, 905, 1600, 835, 1355, 760, 750, 760, 750, 680, 720, 475, 720, 400)
@@ -1383,6 +1384,7 @@ offset_bottom = 83.0
 mouse_default_cursor_shape = 2
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=481445244]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_f6a36")
 
 [node name="Door" type="AnimatedSprite2D" parent="." unique_id=225684355]

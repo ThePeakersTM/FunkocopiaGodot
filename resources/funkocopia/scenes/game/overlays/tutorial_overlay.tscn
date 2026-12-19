@@ -200,7 +200,7 @@ can_change_cursor = true
 [node name="Page" type="AnimatedSprite2D" parent="." unique_id=1175263026]
 position = Vector2(106, 7)
 sprite_frames = ExtResource("3_owbgf")
-animation = &"Page"
+animation = &"PageMB"
 centered = false
 
 [node name="PageCorner" type="AnimatedSprite2D" parent="." unique_id=1997380176]

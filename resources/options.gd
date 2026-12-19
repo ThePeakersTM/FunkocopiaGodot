@@ -4,6 +4,13 @@ static var native_cursor := true
 static var downscroll := false
 
 static var controller := false
+static var mobile: bool:
+	get():
+		return (
+			OS.has_feature("mobile")
+			or OS.has_feature("web_android")
+			or OS.has_feature("web_ios")
+		)
 static var ignore_mouse_until_ms := 0
 static var controller_deadzone := 0.2
 

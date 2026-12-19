@@ -15,11 +15,7 @@ func on_hide_ui(id: String) -> void:
 	in_ui = false
 
 func _process(_delta: float) -> void:
-	$UI/MobileUI.visible = (
-		OS.has_feature("mobile")
-		or OS.has_feature("web_android")
-		or OS.has_feature("web_ios")
-	)
+	$UI/MobileUI.visible = Options.mobile
 	
 	if in_ui: return
 	position = Vector2(0, 0)
