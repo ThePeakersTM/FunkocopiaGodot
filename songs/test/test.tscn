@@ -132,7 +132,6 @@ point_map = {
 &"Opponent": NodePath("../../OpponentCameraPoint"),
 &"Player": NodePath("../../PlayerCameraPoint")
 }
-_current_point = &"Opponent"
 metadata/_custom_type_script = "uid://dk0ffxu4bdk3c"
 
 [node name="RubiconCameraBumper" type="Node" parent="RubiconInterpolatedCamera2D" unique_id=1339474565]
@@ -167,22 +166,10 @@ layout_mode = 1
 [node name="HealthBar" parent="UILayer/UI/FunkinHUD" index="0" unique_id=2000574413 node_paths=PackedStringArray("health_module")]
 health_module = NodePath("../../../../RubiconHealthModule")
 
-[node name="HealthIconBumper" parent="UILayer/UI/FunkinHUD/HealthBar" index="0" unique_id=1753206126 node_paths=PackedStringArray("rubicon_level")]
-rubicon_level = NodePath("../../../../..")
+[node name="Health" parent="UILayer/UI/FunkinHUD/HealthBar" index="4" unique_id=221088211]
+frame = 5
 
-[node name="GroupFirst" parent="UILayer/UI/FunkinHUD/HealthBar/Path2D/PathFollow2D" parent_id_path=PackedInt32Array(814096794, 2000574413, 1230556197) index="0" unique_id=1136049132]
-scale = Vector2(1.0000001, 1.0000001)
-
-[node name="HealthIconL" parent="UILayer/UI/FunkinHUD/HealthBar/Path2D/PathFollow2D/GroupFirst" index="0" unique_id=2114972775]
-scale = Vector2(1.0000001, 1.0000001)
-
-[node name="GroupSecond" parent="UILayer/UI/FunkinHUD/HealthBar/Path2D/PathFollow2D" parent_id_path=PackedInt32Array(814096794, 2000574413, 1230556197) index="1" unique_id=1253693466]
-scale = Vector2(-1.0000001, 1.0000001)
-
-[node name="HealthIconR" parent="UILayer/UI/FunkinHUD/HealthBar/Path2D/PathFollow2D/GroupSecond" index="0" unique_id=500134408]
-scale = Vector2(1.0000001, 1.0000001)
-
-[node name="ScoreText" parent="UILayer/UI/FunkinHUD/HealthBar" index="3" unique_id=1729475052 node_paths=PackedStringArray("level_note_controller")]
+[node name="ScoreText" parent="UILayer/UI/FunkinHUD/HealthBar" index="5" unique_id=1729475052 node_paths=PackedStringArray("level_note_controller")]
 text = "Score: {performance_score_value} - Accuracy: {performance_accuracy_percent}% - Misses: {performance_hits_miss}"
 level_note_controller = NodePath("../../../Player")
 unformatted_text = "Score: {performance_score_value} - Accuracy: {performance_accuracy_percent}% - Misses: {performance_hits_miss}"

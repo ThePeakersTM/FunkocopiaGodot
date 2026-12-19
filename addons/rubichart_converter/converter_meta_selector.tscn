@@ -110,7 +110,6 @@ initial_position = 2
 size = Vector2i(720, 520)
 ok_button_text = "Select"
 dialog_hide_on_ok = true
-mode_overrides_title = false
 file_mode = 0
 display_mode = 1
 filters = PackedStringArray("*.json")

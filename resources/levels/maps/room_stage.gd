@@ -17,7 +17,7 @@ extends Node2D
 		var dad := $ClockeyV2
 		
 		if val:
-			dad.position = Vector2(238, 329)
+			dad.position = Vector2(258, 309)
 		else:
 			dad.position = Vector2(288, 379)
 		
@@ -31,6 +31,8 @@ extends Node2D
 				] = &"sing_" + dir + dad_anim_suffix
 		
 		dad.dancing_animations[0] = &"dance_idle" + dad_anim_suffix
+		
+		dad.dancing_measure_step = 1.0 if val else 0.5
 
 func _ready() -> void:
 	$PcOnThing.play("default")
