@@ -15,16 +15,22 @@ extends Node2D
 		spoopy = val
 		
 		var dad := $ClockeyV2
-		dad.mania_anim_aliases = {
-			"mania_lane0": "sing_left",
-			"mania_lane1": "sing_down",
-			"mania_lane2": "sing_up",
-			"mania_lane3": "sing_right",
-			"mania_lane0_miss": "sing_left",
-			"mania_lane1_miss": "sing_down",
-			"mania_lane2_miss": "sing_up",
-			"mania_lane3_miss": "sing_right"
-		}
+		
+		if val:
+			dad.position = Vector2(238, 329)
+		else:
+			dad.position = Vector2(288, 379)
+		
+		var dad_anim_suffix = &"_scawy" if val else &""
+		
+		var mania_directions:Array[StringName] = [&"left", &"down", &"up", &"right"]
+		for dir in mania_directions:
+			for j in [&"sing_", &"miss_"]:
+				dad.animations[
+					j + dir
+				] = &"sing_" + dir + dad_anim_suffix
+		
+		dad.dancing_animations[0] = &"dance_idle" + dad_anim_suffix
 
 func _ready() -> void:
 	$PcOnThing.play("default")

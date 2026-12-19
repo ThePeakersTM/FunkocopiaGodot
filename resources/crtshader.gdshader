@@ -6,6 +6,11 @@ shader_type canvas_item;
 render_mode unshaded;
 
 /**
+	Size of each blocky "pixel", measured in texels of the input texture.
+	1 = off (the original CRT look is untouched).
+	*/
+uniform float pixelate : hint_range(1.0, 32.0, 0.5) = 1.0;
+/**
 	The input texture that will have the CRT effect applied to it.
 	This should be supplied by a subviewport texture rendered at a lower res.
 	*/
@@ -48,6 +53,25 @@ uniform float mask_brightness : hint_range(0, 1) = 1.0;
 	For 16:9, this should be 0.5625.
 	*/
 uniform float aspect : hint_range(0.5, 1.0) = 0.75;
+
+vec2 pixelate_uv(vec2 uv, float size)
+{
+	if (size <= 1.0)
+	{
+		return uv;
+	}
+
+	vec2 tex_size = vec2(textureSize(tex, 0));
+	vec2 t = uv * tex_size;
+
+	// Snap to the center of the block
+	vec2 c = (floor(t / size) + 0.5) * size;
+
+	// Keep the last, partial block inside the texture so it doesn't turn black
+	c = mix(c, min(c, tex_size - 1.0), vec2(lessThan(t, tex_size)));
+
+	return c / tex_size;
+}
 
 vec2 warp(vec2 uv, float _aspect, float _curve)
 {
@@ -243,6 +267,9 @@ void fragment()
 {
 	// Warp UV coordinates
 	vec2 warped_coords = warp(UV, aspect, curve);
+	
+	// Pixelate (after the warp, so the blocks bend with the curved glass)
+	warped_coords = pixelate_uv(warped_coords, pixelate);
 
 	// Sample color
 	vec3 col = sample(warped_coords);

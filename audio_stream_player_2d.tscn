@@ -5,4 +5,3 @@
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=728395195]
 stream = ExtResource("1_d2dya")
 volume_db = 10.692
-autoplay = true

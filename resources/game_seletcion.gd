@@ -12,7 +12,7 @@ const DURATION := 0.15
 
 var tweens := {}
 
-func _on_launch(game: Button, after: Callable) -> void:
+func _on_launch(game: MobileSupportButton, after: Callable) -> void:
 	if game.fake_disabled:
 		game.get_node("Denied").play()
 	else:
@@ -20,7 +20,9 @@ func _on_launch(game: Button, after: Callable) -> void:
 		kettei.volume_linear = 1
 		kettei.play()
 		fade.mouse_filter = MOUSE_FILTER_STOP
-		create_tween().tween_property(Muzik, "volume_linear", 0.0, 1)
+		create_tween().tween_property(Muzik, "volume_linear", 0.0, 1).finished.connect(func():
+			Muzik.stop()
+		)
 		create_tween().tween_property(fade, "modulate", Color.WHITE, 1).finished.connect(func():
 			get_tree().create_timer(0.5).timeout.connect(after)
 		)
@@ -55,6 +57,8 @@ var game_methods := [
 var available := [1]
 
 func _ready() -> void:
+	remove_child($TextureRect)
+	
 	Muzik.volume_linear = 12.5
 	Muzik.play()
 	point_light.visible = false
@@ -89,7 +93,7 @@ func _ready() -> void:
 	)
 	var games := $SubViewport/Margin/HBoxMargin/HBoxContainer.get_children()
 	for i in games.size():
-		var game: Button = games[i]
+		var game: MobileSupportButton = games[i]
 		var polygon: Polygon2D = game.get_node("Polygon2D")
 		game.disabled = true
 		if i not in available:
@@ -120,7 +124,9 @@ func _ready() -> void:
 				game.disabled = false
 				if game.mouse_filter == MOUSE_FILTER_STOP:
 					game.fake_disabled = false
-				if not game.fake_disabled:
+				if game.fake_disabled:
+					game.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+				else:
 					game.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 				game.mouse_filter = MOUSE_FILTER_STOP
 			)
@@ -150,8 +156,13 @@ func _tween_alpha(node: Polygon2D, target: float) -> void:
 	tween.tween_property(node, "color", Color(target, target, target), ALPHA_DURATION * dist)
 	alpha_tweens[node] = tween
 
-func _hover(game: Button, up: bool, base_z: int) -> void:
-	if game.fake_disabled: return
+func _hover(game: MobileSupportButton, up: bool, base_z: int) -> void:
+	if game.fake_disabled: 
+		game.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
+		return
+	else:
+		game.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	
 	if up:
 		var whoosh: AudioStreamPlayer = game.get_node("Whoosh")
 		whoosh.play()

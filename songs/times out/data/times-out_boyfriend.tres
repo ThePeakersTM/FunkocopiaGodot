@@ -12,7 +12,7 @@ multiplier = 1.2
 
 [sub_resource type="Resource" id="Resource_n33w1"]
 script = ExtResource("2_mnssr")
-measure_time = 45.0
+measure_time = 48.0
 multiplier = 1.7
 metadata/_custom_type_script = "uid://cqv0q12des2ei"
 
