@@ -129,7 +129,7 @@ scale = Vector2(0.5, 0.5)
 level_note_controller = NodePath("../../UILayer/UI/Opponent")
 
 [node name="PlayerCameraPoint" type="Marker2D" parent="." unique_id=1224254162]
-position = Vector2(821, 645)
+position = Vector2(721, 645)
 rotation = 3.1415925
 scale = Vector2(1, -1)
 

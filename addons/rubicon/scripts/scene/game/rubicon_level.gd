@@ -56,14 +56,9 @@ func _get_sing_offset(character: RubiconCharacter) -> Vector2:
 
 func _process(_delta: float) -> void:
 	var cam := get_node_or_null("RubiconInterpolatedCamera2D") as RubiconInterpolatedCamera2D
-	if cam == null:
-		return
 	var pos_setter := cam.get_node_or_null("RubiconPositionSetter") as RubiconPositionSetter
 	var player_p := get_node_or_null("PlayerCameraPoint") as Marker2D
 	var dad_p := get_node_or_null("OpponentCameraPoint") as Marker2D
-	if pos_setter == null or player_p == null or dad_p == null:
-		push_warning("Camera nodes missing")
-		return
 	
 	match pos_setter.current_point:
 		"Opponent":
