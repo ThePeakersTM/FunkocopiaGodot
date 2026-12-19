@@ -51,26 +51,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = 0
 	velocity.y = 0
 	if not navigating:
-		if Input.is_key_pressed(KEY_W):
-			velocity.y -= SPEED
-		if Input.is_key_pressed(KEY_S):
-			velocity.y += SPEED
-		if Input.is_key_pressed(KEY_A):
-			velocity.x -= SPEED
-		if Input.is_key_pressed(KEY_D):
-			velocity.x += SPEED
-		if Options.controller:
-			var gx := Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
-			var gy := Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)
-			
-			if abs(gx) < Options.controller_deadzone:
-				gx = 0
-			if abs(gy) < Options.controller_deadzone:
-				gy = 0
-			gx = signf(gx)
-			gy = signf(gy)
-			velocity.x += gx * SPEED
-			velocity.y += gy * SPEED
+		velocity.x += SPEED * Input.get_axis("move_left", "move_right")
+		velocity.y -= SPEED * Input.get_axis("move_down", "move_up"   )
 		velocity_dist = sqrt((velocity.x * velocity.x) + (velocity.y * velocity.y))
 		if velocity_dist > 1:
 			velocity_dist = 1.25

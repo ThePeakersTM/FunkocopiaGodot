@@ -41,6 +41,10 @@ size = Vector2(2080, 80)
 atlas = ExtResource("2_3m5xv")
 region = Rect2(5, 5, 384, 216)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvxqg"]
+atlas = ExtResource("2_3m5xv")
+region = Rect2(212, 226, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_50vqh"]
 atlas = ExtResource("2_3m5xv")
 region = Rect2(213, 478, 24, 24)
@@ -1095,10 +1099,6 @@ animations = [{
 "speed": 8.5
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tvxqg"]
-atlas = ExtResource("2_3m5xv")
-region = Rect2(212, 226, 32, 32)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_f6a36"]
 animations = [{
 "frames": [{
@@ -1243,6 +1243,12 @@ offset_left = 1160.0
 offset_top = 120.0
 offset_right = 1300.0
 offset_bottom = 325.0
+
+[node name="SoccerBall" type="Sprite2D" parent="." unique_id=964428676]
+position = Vector2(75, 875)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_tvxqg")
+centered = false
 
 [node name="ComputerScreen" type="AnimatedSprite2D" parent="." unique_id=1605778361]
 self_modulate = Color(1, 1, 1, 0)
@@ -1394,12 +1400,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="SoccerBall" type="Sprite2D" parent="." unique_id=964428676]
-position = Vector2(75, 875)
-scale = Vector2(5, 5)
-texture = SubResource("AtlasTexture_tvxqg")
-centered = false
 
 [node name="ClockeyAppear" type="AnimatedSprite2D" parent="." unique_id=281105681]
 visible = false

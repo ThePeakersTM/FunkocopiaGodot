@@ -179,11 +179,6 @@ func _process(_delta: float) -> void:
 				clockey_appear.play("appear")
 				appeared = true
 	
-	if player.global_position.y < soccer_ball.global_position.y + 125:
-		soccer_ball.z_index = 5
-	else:
-		soccer_ball.z_index = 0
-	
 	if player.position.y <= 595:
 		var y_factor = (player.position.y - 315) / 280
 		var thing = round(((y_factor * 1.5) + 3.5) * 5) / 5
